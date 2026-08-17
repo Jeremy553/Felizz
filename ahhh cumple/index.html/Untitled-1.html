@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>🎂 Feliz Cumpleaños</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top left, #ffe8f1, transparent 35%),
+        radial-gradient(circle at bottom right, #e7dcff, transparent 40%),
+        linear-gradient(135deg, #fff7fa, #f2edff);
+      color: #9d416e;
+    }
+
+    /* =========================
+       DECORACIONES
+    ========================= */
+
+    .floating {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+      animation: float 5s infinite ease-in-out;
+    }
+
+    .f1 {
+      top: 12%;
+      left: 3%;
+      font-size: 25px;
+    }
+
+    .f2 {
+      top: 20%;
+      right: 5%;
+      font-size: 20px;
+      animation-delay: 1s;
+    }
+
+    .f3 {
+      top: 48%;
+      left: 4%;
+      font-size: 24px;
+      animation-delay: 2s;
+    }
+
+    .f4 {
+      bottom: 15%;
+      right: 4%;
+      font-size: 25px;
+      animation-delay: 3s;
+    }
+
+    .f5 {
+      bottom: 5%;
+      left: 7%;
+      font-size: 18px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(10deg);
+      }
+    }
+
+    /* =========================
+       PORTADA
+    ========================= */
+
+    #welcome-screen {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      z-index: 5;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+      padding: 25px;
+
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    #welcome-screen.hide {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    .welcome-title {
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 900;
+      color: #a84271;
+      margin-bottom: 20px;
+      text-shadow: 0 3px 8px rgba(255,255,255,0.9);
+    }
+
+    .welcome-cake {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      margin-bottom: 20px;
+      animation: littleBounce 2s infinite ease-in-out;
+    }
+
+    @keyframes littleBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .welcome-subtitle {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: bold;
+      color: #8f6580;
+      margin-bottom: 28px;
+    }
+
+    /* =========================
+       TARJETA DE REGALO
+    ========================= */
+
+    .open-card {
+      width: min(460px, 90vw);
+      height: 305px;
+
+      border: 3px dashed #f2a8c7;
+      border-radius: 38px;
+
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(255,255,255,0.75),
+          rgba(255,255,255,0.38)
+        );
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 18px 40px rgba(181, 94, 138, 0.15),
+        inset 0 0 35px rgba(255,255,255,0.5);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+      animation: cardGlow 3s infinite ease-in-out;
+    }
+
+    .open-card:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    @keyframes cardGlow {
+      0%, 100% {
+        box-shadow:
+          0 18px 40px rgba(181, 94, 138, 0.15),
+          inset 0 0 35px rgba(255,255,255,0.5);
+      }
+
+      50% {
+        box-shadow:
+          0 20px 50px rgba(226, 119, 169, 0.3),
+          inset 0 0 45px rgba(255,255,255,0.7);
+      }
+    }
+
+    /* =========================
+       REGALO
+    ========================= */
+
+    .gift {
+      width: 125px;
+      height: 105px;
+      position: relative;
+      margin-bottom: 25px;
+      animation: giftMove 2.5s infinite ease-in-out;
+    }
+
+    @keyframes giftMove {
+      0%, 100% {
+        transform: rotate(0deg) translateY(0);
+      }
+
+      25% {
+        transform: rotate(-3deg) translateY(-4px);
+      }
+
+      75% {
+        transform: rotate(3deg) translateY(-4px);
+      }
+    }
+
+    .gift-box {
+      width: 125px;
+      height: 88px;
+      position: absolute;
+      bottom: 0;
+
+      background: linear-gradient(135deg, #ffd7e5, #f7a8c5);
+      border: 2px solid #c66a92;
+      border-radius: 8px 8px 14px 14px;
+    }
+
+    .gift-ribbon-vertical {
+      width: 20px;
+      height: 100%;
+      position: absolute;
+      left: 52px;
+      background: linear-gradient(180deg, #d96991, #a93e6c);
+      z-index: 2;
+    }
+
+    .gift-ribbon-horizontal {
+      width: 100%;
+      height: 18px;
+      position: absolute;
+      top: 35px;
+      background: linear-gradient(90deg, #d96991, #a93e6c);
+      z-index: 2;
+    }
+
+    .gift-lid {
+      width: 135px;
+      height: 25px;
+      position: absolute;
+      left: -5px;
+      top: 18px;
+      background: linear-gradient(135deg, #ffe3ec, #f7b6ce);
+      border: 2px solid #c66a92;
+      border-radius: 8px;
+      z-index: 4;
+    }
+
+    .gift-bow {
+      width: 35px;
+      height: 28px;
+      position: absolute;
+      top: 0;
+      left: 45px;
+      z-index: 10;
+    }
+
+    .bow-left,
+    .bow-right {
+      width: 30px;
+      height: 22px;
+      position: absolute;
+      background: linear-gradient(135deg, #ffb7d0, #e55f91);
+      border: 2px solid #bd557e;
+    }
+
+    .bow-left {
+      left: -16px;
+      border-radius: 70% 40% 70% 40%;
+      transform: rotate(-25deg);
+    }
+
+    .bow-right {
+      right: -16px;
+      border-radius: 40% 70% 40% 70%;
+      transform: rotate(25deg);
+    }
+
+    .bow-center {
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      left: 7px;
+      top: 4px;
+      border-radius: 50%;
+      background: #d65081;
+      border: 2px solid #bd557e;
+      z-index: 11;
+    }
+
+    .open-text {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #a84271;
+    }
+
+    .open-hint {
+      margin-top: 12px;
+      color: #b36b8c;
+      font-size: 0.95rem;
+    }
+
+    /* =========================
+       CONTENIDO
+    ========================= */
+
+    #birthday-content {
+      display: none;
+      opacity: 0;
+    }
+
+    #birthday-content.show {
+      display: block;
+      animation: contentAppear 0.8s ease forwards;
+    }
+
+    @keyframes contentAppear {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       TARJETA PRINCIPAL
+    ========================= */
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 8px 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .birthday-card {
+      width: 100%;
+      max-width: 530px;
+      min-height: calc(100vh - 16px);
+      margin: 0 auto;
+
+      background: rgba(255, 255, 255, 0.48);
+      border: 3px dashed #f2a8c7;
+      border-radius: 42px;
+
+      padding: 25px 20px 30px;
+
+      position: relative;
+      overflow: hidden;
+
+      box-shadow:
+        0 15px 45px rgba(190, 100, 150, 0.15),
+        inset 0 0 40px rgba(255,255,255,0.5);
+    }
+
+    .close-button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #f7e4ee;
+      color: #c45a83;
+      font-size: 27px;
+      cursor: pointer;
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      transition: 0.3s;
+    }
+
+    .close-button:hover {
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    /* =========================
+       TÍTULO
+    ========================= */
+
+    .title {
+      margin-top: 38px;
+      text-align: center;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 900;
+      color: #a84271;
+      letter-spacing: -1px;
+    }
+
+    .title .party {
+      font-size: 0.75em;
+    }
+
+    /* =========================
+       SNOOPY PRINCIPAL
+    ========================= */
+
+    .snoopy-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 15px auto 5px;
+      height: 120px;
+    }
+
+    .snoopy-container img {
+      width: 105px;
+      max-width: 35vw;
+      max-height: 115px;
+      height: auto;
+      object-fit: contain;
+      animation: snoopyFloat 3s infinite ease-in-out;
+    }
+
+    @keyframes snoopyFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* =========================
+       PASTEL
+    ========================= */
+
+    .cake-area {
+      width: 300px;
+      height: 280px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .cake-part {
+      opacity: 0;
+    }
+
+    .cake-part.show {
+      animation: appearCake 0.55s ease forwards;
+    }
+
+    @keyframes appearCake {
+      0% {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.85);
+      }
+
+      75% {
+        opacity: 1;
+        transform: translateY(4px) scale(1.04);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .plate {
+      width: 220px;
+      height: 26px;
+      position: absolute;
+      left: 40px;
+      bottom: 18px;
+      background: linear-gradient(180deg, #ffffff, #f5dce8);
+      border-radius: 50%;
+      box-shadow:
+        0 8px 8px rgba(171, 93, 135, 0.16),
+        0 12px 25px rgba(171, 93, 135, 0.12);
+    }
+
+    .cake-bottom {
+      width: 190px;
+      height: 55px;
+      position: absolute;
+      left: 55px;
+      bottom: 38px;
+      background: linear-gradient(180deg, #ffd3e2, #f5a7c4);
+      border-radius: 8px 8px 18px 18px;
+    }
+
+    .cake-bottom::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 15px;
+      background: #fff8fb;
+      top: -7px;
+      left: 0;
+      border-radius: 50%;
+    }
+
+    .cake-top {
+      width: 145px;
+      height: 48px;
+      position: absolute;
+      left: 77px;
+      bottom: 91px;
+      background: linear-gradient(180deg, #ffd9e8, #f3aac7);
+      border-radius: 8px 8px 15px 15px;
+    }
+
+    .cake-top::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 15px;
+      background: #fff8fb;
+      top: -7px;
+      left: 0;
+      border-radius: 50%;
+    }
+
+    .cream-line {
+      position: absolute;
+      background: #fffdfd;
+      border-radius: 50%;
+      height: 12px;
+      z-index: 5;
+    }
+
+    .cream-bottom {
+      width: 185px;
+      left: 57px;
+      bottom: 81px;
+    }
+
+    .cream-top {
+      width: 140px;
+      left: 80px;
+      bottom: 130px;
+    }
+
+    .sprinkle {
+      width: 5px;
+      height: 5px;
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      z-index: 7;
+    }
+
+    .cake-heart {
+      width: 31px;
+      height: 31px;
+      background: linear-gradient(135deg, #ff4d7d, #d9155d);
+      position: absolute;
+      left: 135px;
+      bottom: 80px;
+      transform: rotate(-45deg);
+      border-radius: 5px;
+      z-index: 10;
+    }
+
+    .cake-heart::before,
+    .cake-heart::after {
+      content: "";
+      position: absolute;
+      width: 31px;
+      height: 31px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cake-heart::before {
+      top: -15px;
+      left: 0;
+    }
+
+    .cake-heart::after {
+      left: 15px;
+      top: 0;
+    }
+
+    .candles {
+      position: absolute;
+      width: 120px;
+      height: 80px;
+      left: 90px;
+      bottom: 135px;
+      z-index: 12;
+    }
+
+    .candle {
+      width: 11px;
+      position: absolute;
+      bottom: 0;
+      border-radius: 7px 7px 3px 3px;
+    }
+
+    .candle.one {
+      left: 8px;
+      height: 38px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #ff94b5 0 6px,
+          #fff 6px 12px
+        );
+    }
+
+    .candle.two {
+      left: 53px;
+      height: 42px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #93c8ff 0 6px,
+          #fff 6px 12px
+        );
+    }
+
+    .candle.three {
+      right: 8px;
+      height: 38px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #ffd45f 0 6px,
+          #fff 6px 12px
+        );
+    }
+
+    .flame {
+      width: 17px;
+      height: 27px;
+      position: absolute;
+      background:
+        radial-gradient(
+          circle at 50% 30%,
+          #fff7b0,
+          #ffbf3e 45%,
+          #ff7a00 100%
+        );
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255, 164, 28, 0.65);
+      animation: flameMove 0.7s infinite alternate;
+    }
+
+    .flame.one {
+      left: 5px;
+      bottom: 36px;
+    }
+
+    .flame.two {
+      left: 50px;
+      bottom: 40px;
+    }
+
+    .flame.three {
+      right: 1px;
+      bottom: 36px;
+    }
+
+    @keyframes flameMove {
+      from {
+        transform: scale(0.88) rotate(-3deg);
+      }
+
+      to {
+        transform: scale(1.1) rotate(3deg);
+      }
+    }
+
+    /* =========================
+       BOTÓN BAJAR
+    ========================= */
+
+    .scroll-button {
+      width: 245px;
+      margin: 0 auto;
+      padding: 12px;
+      border: 2px dashed #c884a5;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.65);
+      color: #a44e78;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: block;
+      animation: bounce 1.8s infinite ease-in-out;
+    }
+
+    .scroll-button:hover {
+      background: #fff;
+    }
+
+    @keyframes bounce {
+      50% {
+        transform: translateY(5px);
+      }
+    }
+
+    /* =========================
+       CARTA
+    ========================= */
+
+    #message-section {
+      min-height: 100vh;
+      padding: 30px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .message-card {
+      width: 100%;
+      max-width: 530px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 35px;
+      padding: 40px 28px;
+      border: 3px dashed #f2a8c7;
+      box-shadow:
+        0 15px 45px rgba(190, 100, 150, 0.15);
+      text-align: center;
+    }
+
+    .message-card h2 {
+      font-size: 2rem;
+      color: #a84271;
+      margin-bottom: 25px;
+    }
+
+    .message-text {
+      white-space: pre-line;
+      color: #75455c;
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .celebrate-button {
+      margin-top: 25px;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #f37da8, #b981df);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow:
+        0 8px 20px rgba(184, 93, 145, 0.25);
+    }
+
+    /* =========================
+       CONFETI
+    ========================= */
+
+    .confetti {
+      position: fixed;
+      top: -30px;
+      z-index: 100;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform:
+          translateY(110vh)
+          rotate(720deg);
+      }
+    }
+
+    /* =========================
+       LLUVIA DE SNOOPYS 🐶💗
+    ========================= */
+
+    .falling-snoopy {
+      position: fixed !important;
+      top: -100px;
+      left: 0;
+
+      width: 70px;
+      height: auto;
+
+      pointer-events: none;
+      z-index: 9999;
+
+      display: block;
+
+      /* TRANSPARENCIA */
+      opacity: 0.35;
+
+      animation: snoopyFall linear forwards;
+
+      filter: drop-shadow(
+        0 5px 8px
+        rgba(180, 80, 120, 0.20)
+      );
+    }
+
+    @keyframes snoopyFall {
+      from {
+        transform:
+          translateY(0)
+          rotate(0deg);
+      }
+
+      to {
+        transform:
+          translateY(120vh)
+          rotate(360deg);
+      }
+    }
+
+    /* =========================
+       CELULAR
+    ========================= */
+
+    @media (max-width: 480px) {
+
+      .welcome-title {
+        font-size: 2rem;
+      }
+
+      .open-card {
+        height: 280px;
+      }
+
+      .birthday-card {
+        border-radius: 32px;
+      }
+
+      .title {
+        margin-top: 42px;
+        font-size: 1.7rem;
+      }
+
+      .snoopy-container {
+        height: 100px;
+      }
+
+      .snoopy-container img {
+        width: 90px;
+        max-height: 95px;
+      }
+
+      .cake-area {
+        transform: scale(0.9);
+        margin-top: -10px;
+        margin-bottom: -15px;
+      }
+
+      .falling-snoopy {
+        width: 50px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- DECORACIONES -->
+
+  <div class="floating f1">🩷</div>
+  <div class="floating f2">✨</div>
+  <div class="floating f3">🩷</div>
+  <div class="floating f4">🎀</div>
+  <div class="floating f5">🌷</div>
+
+
+  <!-- =========================
+       PORTADA
+  ========================= -->
+
+  <section id="welcome-screen">
+
+    <div class="welcome-cake">🎂</div>
+
+    <h1 class="welcome-title">
+      🎂 ¡Feliz Cumpleaños! 🎂
+    </h1>
+
+    <p class="welcome-subtitle">
+      🎉 Toca la tarjeta para ver tu sorpresa 🎉
+    </p>
+
+    <div class="open-card" onclick="openSurprise()">
+
+      <div class="gift">
+
+        <div class="gift-bow">
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="bow-center"></div>
+        </div>
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-box">
+          <div class="gift-ribbon-vertical"></div>
+          <div class="gift-ribbon-horizontal"></div>
+        </div>
+
+      </div>
+
+      <div class="open-text">
+        Ábreme
+      </div>
+
+      <div class="open-hint">
+        💗 Hay una sorpresa para ti 💗
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CONTENIDO DEL CUMPLEAÑOS
+  ========================= -->
+
+  <div id="birthday-content">
+
+    <main class="page">
+
+      <section class="birthday-card">
+
+        <button class="close-button" onclick="goBack()">
+          ×
+        </button>
+
+        <h1 class="title">
+          <span class="party">🎉</span>
+          FELIZ CUMPLEAÑOS
+          <span class="party">🎉</span>
+        </h1>
+
+
+        <!-- SNOOPY PRINCIPAL -->
+
+        <div class="snoopy-container">
+          <img src="ahora.png" alt="Snoopy">
+        </div>
+
+
+        <!-- PASTEL -->
+
+        <div class="cake-area">
+
+          <div class="plate cake-part"></div>
+
+          <div class="cake-bottom cake-part"></div>
+
+          <div class="cream-line cream-bottom cake-part"></div>
+
+          <div class="cake-top cake-part"></div>
+
+          <div class="cream-line cream-top cake-part"></div>
+
+
+          <!-- PUNTITOS -->
+
+          <div class="sprinkle cake-part"
+               style="left:82px; bottom:60px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:105px; bottom:62px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:190px; bottom:62px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:215px; bottom:60px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:105px; bottom:110px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:130px; bottom:112px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:175px; bottom:112px;"></div>
+
+          <div class="sprinkle cake-part"
+               style="left:195px; bottom:110px;"></div>
+
+
+          <!-- CORAZÓN -->
+
+          <div class="cake-heart cake-part"></div>
+
+
+          <!-- VELAS -->
+
+          <div class="candles cake-part">
+
+            <div class="candle one"></div>
+            <div class="flame one"></div>
+
+            <div class="candle two"></div>
+            <div class="flame two"></div>
+
+            <div class="candle three"></div>
+            <div class="flame three"></div>
+
+          </div>
+
+        </div>
+
+
+        <!-- BOTÓN -->
+
+        <button
+          class="scroll-button"
+          onclick="scrollToMessage()"
+        >
+          ⌄ &nbsp; Desliza abajo &nbsp; ⌄
+        </button>
+
+      </section>
+
+    </main>
+
+
+    <!-- =========================
+         CARTA
+    ========================= -->
+
+    <section id="message-section">
+
+      <div class="message-card">
+
+        <h2>💌 Para ti</h2>
+
+        <div class="message-text">
+
+🎂 ¡FELIZ CUMPLEAÑOS! 🎂
+
+Hoy es tu díaaa Evysssss, así que espero que la pases súper bonito y que disfrutes mucho 🩷
+
+De verdad espero que este nuevo año de vida te traiga muchas cosas buenas, momentos bonitos y muchas razones para sonreír. Que poco a poco puedas cumplir todo eso que deseas y que te haga feliz. ✨
+
+Espero que hoy recibas muchos abrazos, mucho cariño y, obviamente, muchísimo pastel porque cumpleaños sin pastel no cuenta JAJAJA 🎂💕
+
+Y nada, solo quería desearte un muy feliz cumpleaños y que disfrutes muchísimo tu día porque te lo mereces 🫶
+
+También quería decirte que te quiero mucho, no sé qué nos espere el futuro, espero que sigamos creciendo juntos, compartiendo muchos más momentos y haciendo que lo nuestro sea cada vez más bonito. 🩷  
+
+Con mucho cariño, 💗
+
+        </div>
+
+        <button
+          class="celebrate-button"
+          onclick="createConfetti()"
+        >
+          🎉 ¡Celebrar! 🎉
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <script>
+
+    /* =========================
+       ABRIR SORPRESA
+    ========================= */
+
+    function openSurprise() {
+
+      const welcome =
+        document.getElementById("welcome-screen");
+
+      const content =
+        document.getElementById("birthday-content");
+
+
+      welcome.classList.add("hide");
+
+
+      setTimeout(() => {
+
+        welcome.style.display = "none";
+
+        content.style.display = "block";
+        content.classList.add("show");
+
+
+        window.scrollTo({
+          top: 0,
+          behavior: "auto"
+        });
+
+
+        buildCake();
+
+      }, 700);
+
+    }
+
+
+    /* =========================
+       CONSTRUIR PASTEL
+    ========================= */
+
+    function buildCake() {
+
+      const parts =
+        document.querySelectorAll(".cake-part");
+
+
+      parts.forEach(part => {
+        part.classList.remove("show");
+      });
+
+
+      parts.forEach((part, index) => {
+
+        setTimeout(() => {
+
+          part.classList.add("show");
+
+
+          if (index === parts.length - 1) {
+
+            setTimeout(() => {
+              createConfetti();
+            }, 600);
+
+          }
+
+        }, index * 180);
+
+      });
+
+    }
+
+
+    /* =========================
+       BAJAR A LA CARTA
+    ========================= */
+
+    function scrollToMessage() {
+
+      document
+        .getElementById("message-section")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+
+    }
+
+
+    /* =========================
+       CONFETI
+    ========================= */
+
+    function createConfetti() {
+
+      const emojis = [
+        "🎉",
+        "🎊",
+        "✨",
+        "🩷",
+        "💖",
+        "🌸",
+        "🎀"
+      ];
+
+
+      for (let i = 0; i < 65; i++) {
+
+        const confetti =
+          document.createElement("div");
+
+
+        confetti.classList.add("confetti");
+
+
+        confetti.innerHTML =
+          emojis[
+            Math.floor(
+              Math.random() * emojis.length
+            )
+          ];
+
+
+        confetti.style.left =
+          Math.random() * 100 + "vw";
+
+
+        confetti.style.fontSize =
+          Math.random() * 18 + 15 + "px";
+
+
+        confetti.style.animationDuration =
+          Math.random() * 3 + 2 + "s";
+
+
+        document.body.appendChild(confetti);
+
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 5500);
+
+      }
+
+    }
+
+
+    /* =========================
+       LLUVIA DE SNOOPYS 🐶💗
+    ========================= */
+
+    let snoopyRainStarted = false;
+    let snoopyRainInterval;
+
+
+    function startSnoopyRain() {
+
+      /* Evita varias lluvias al mismo tiempo */
+
+      if (snoopyRainStarted) return;
+
+
+      snoopyRainStarted = true;
+
+
+      /* CAE UNO INMEDIATAMENTE */
+
+      createFallingSnoopy();
+
+
+      /* DESPUÉS CAEN MÁS */
+
+      snoopyRainInterval = setInterval(() => {
+
+        createFallingSnoopy();
+
+      }, 700);
+
+
+      /* DURA 30 SEGUNDOS */
+
+      setTimeout(() => {
+
+        clearInterval(snoopyRainInterval);
+
+        snoopyRainStarted = false;
+
+      }, 30000);
+
+    }
+
+
+    function createFallingSnoopy() {
+
+      const snoopy =
+        document.createElement("img");
+
+
+      snoopy.src = "ahora.png";
+
+      snoopy.alt = "Snoopy";
+
+      snoopy.className =
+        "falling-snoopy";
+
+
+      /* POSICIÓN ALEATORIA */
+
+      snoopy.style.left =
+        Math.random() * 90 + "vw";
+
+
+      /* TAMAÑO ALEATORIO */
+
+      const size =
+        Math.random() * 35 + 50;
+
+
+      snoopy.style.width =
+        size + "px";
+
+
+      /* VELOCIDAD ALEATORIA */
+
+      const duration =
+        Math.random() * 3 + 4;
+
+
+      snoopy.style.animationDuration =
+        duration + "s";
+
+
+      document.body.appendChild(snoopy);
+
+
+      /* ELIMINAR CUANDO TERMINE */
+
+      setTimeout(() => {
+
+        snoopy.remove();
+
+      }, duration * 1000);
+
+    }
+
+
+    /* =========================
+       DETECTAR CUANDO LLEGA
+       A LA CARTA AUTOMÁTICAMENTE
+    ========================= */
+
+    const messageSection =
+      document.getElementById("message-section");
+
+
+    const snoopyObserver =
+      new IntersectionObserver(
+        (entries) => {
+
+          entries.forEach(entry => {
+
+            /* Cuando al menos una parte
+               de la carta sea visible */
+
+            if (entry.isIntersecting) {
+
+              startSnoopyRain();
+
+            }
+
+          });
+
+        },
+
+        {
+          threshold: 0.25
+        }
+      );
+
+
+    snoopyObserver.observe(messageSection);
+
+
+    /* =========================
+       VOLVER A PORTADA
+    ========================= */
+
+    function goBack() {
+
+      const welcome =
+        document.getElementById("welcome-screen");
+
+      const content =
+        document.getElementById("birthday-content");
+
+
+      /* DETENER LLUVIA */
+
+      if (snoopyRainInterval) {
+
+        clearInterval(snoopyRainInterval);
+
+      }
+
+
+      snoopyRainStarted = false;
+
+
+      /* BORRAR SNOOPYS QUE SIGUEN
+         EN LA PANTALLA */
+
+      document
+        .querySelectorAll(".falling-snoopy")
+        .forEach(snoopy => snoopy.remove());
+
+
+      content.classList.remove("show");
+
+      content.style.display = "none";
+
+
+      welcome.style.display = "flex";
+
+
+      setTimeout(() => {
+
+        welcome.classList.remove("hide");
+
+      }, 50);
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
